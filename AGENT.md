@@ -1,6 +1,9 @@
 # 环境
 source ./env.sh
 
+## 参考动作
+./source/badmintonlab_game/badmintonlab_game/tasks/manager_based/badmintonlab_game/data/t1
+
 # 规则
 
 场内落地时，球所在半场的玩家输；出界、下网时，最后击球方输；发球超高或二次击球时，违例方输。开球下落后无人击球则开球方输。
