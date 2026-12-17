@@ -16,3 +16,13 @@ gym.register(
         "rsl_rl_cfg_entry_point": f"{__name__}.agents.rsl_rl_ppo_cfg:PPORunnerCfg",
     },
 )
+
+gym.register(
+    id="BadmintonLab-Stand",
+    entry_point=f"{__name__}.standing_env:StandingEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.standing_env_cfg:StandingEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{__name__}.standing_env_cfg:StandingRunnerCfg",
+    },
+)
