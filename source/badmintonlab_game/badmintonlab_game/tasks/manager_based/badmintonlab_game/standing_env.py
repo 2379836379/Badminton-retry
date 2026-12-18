@@ -70,7 +70,7 @@ class StandingEnv(DualAgentBadmintonEnv):
         """Log completed standing episodes before resetting all history and managers."""
         env_ids = torch.as_tensor(env_ids, dtype=torch.long, device=self.device)
         lengths = self.episode_length_buf[env_ids].clone()
-        valid = lengths > 0
+        valid = (lengths > 0) & self._standing_summary_mask(env_ids)
         summary = None
         if hasattr(self, "standing_ever_fallen") and valid.any():
             ids = env_ids[valid]
@@ -113,3 +113,6 @@ class StandingEnv(DualAgentBadmintonEnv):
             self.standing_slip_sum[env_ids] = 0.0
         if hasattr(self, "_amp_state_history"):
             self._reset_amp_history(env_ids)
+
+    def _standing_summary_mask(self, env_ids):
+        return torch.ones(len(env_ids), dtype=torch.bool, device=self.device)

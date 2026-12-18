@@ -26,3 +26,13 @@ gym.register(
         "rsl_rl_cfg_entry_point": f"{__name__}.standing_env_cfg:StandingRunnerCfg",
     },
 )
+
+gym.register(
+    id="BadmintonLab-Serve",
+    entry_point=f"{__name__}.serve_env:ServeEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.serve_env_cfg:ServeEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{__name__}.serve_env_cfg:ServeRunnerCfg",
+    },
+)

@@ -143,8 +143,8 @@ class DualAgentBadmintonEnv(ManagerBasedRLEnv):
         velocity = self._shuttle.data.root_lin_vel_w
         force = -self._drag_k * torch.linalg.norm(velocity, dim=-1, keepdim=True) * velocity + self._mass * self._g_vec
         force_b = quat_apply_inverse(self._shuttle.data.root_quat_w, force)
-        self._shuttle.set_external_force_and_torque(
-            force_b.unsqueeze(1), torch.zeros_like(force_b).unsqueeze(1), is_global=False
+        self._shuttle.permanent_wrench_composer.set_forces_and_torques(
+            forces=force_b.unsqueeze(1), torques=torch.zeros_like(force_b).unsqueeze(1), is_global=False
         )
 
     def _detect_landing(self):

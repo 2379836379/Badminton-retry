@@ -40,7 +40,7 @@ class AMPPPO(PPO):
         self,
         *args,
         amp_motion_dir: str,
-        amp_motion_pattern: str = "Bwd*_step_*_FINAL.npz",
+        amp_motion_pattern: str | list[str] = "Bwd*_step_*_FINAL.npz",
         amp_transition_steps: int = 4,
         amp_reward_dt: float = 0.02,
         amp_hidden_dims: tuple[int, ...] | list[int] = (256, 128),

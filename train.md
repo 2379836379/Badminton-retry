@@ -1,5 +1,7 @@
 # 第一阶段从零训练
 
+第二阶段请使用 [serve.md](serve.md) 中的 `--task BadmintonLab-Serve --init_checkpoint ...` 命令；跨阶段初始化与同阶段 `--resume` 不同。
+
 ```bash
 source ./env.sh
 python scripts/rsl_rl/train.py \

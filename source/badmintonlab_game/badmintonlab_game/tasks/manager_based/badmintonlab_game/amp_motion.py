@@ -189,9 +189,10 @@ def resolve_motion_directory(configured_path: str | Path) -> Path:
 class ReferenceMotionDataset:
     """In-memory sampler of consecutive expert-state sequences."""
 
-    def __init__(self, motion_directory: str | Path, file_pattern: str, device: str | torch.device) -> None:
+    def __init__(self, motion_directory: str | Path, file_pattern: str | list[str], device: str | torch.device) -> None:
         self.motion_directory = resolve_motion_directory(motion_directory)
-        self.files = sorted(self.motion_directory.glob(file_pattern))
+        patterns = [file_pattern] if isinstance(file_pattern, str) else list(file_pattern)
+        self.files = sorted({path for pattern in patterns for path in self.motion_directory.glob(pattern)})
         if not self.files:
             raise FileNotFoundError(f"No AMP motion files match {file_pattern!r} in {self.motion_directory}")
 

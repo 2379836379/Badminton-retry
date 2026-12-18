@@ -20,6 +20,8 @@ python -m pip install -e source/badmintonlab_game
 
 从零进行第一阶段站立训练见 [standing.md](standing.md)，任务名为 `BadmintonLab-Stand`。
 
+从站立策略进入第二阶段合法发球训练见 [serve.md](serve.md)，任务名为 `BadmintonLab-Serve`。
+
 ```bash
 python scripts/rsl_rl/train.py --headless
 ```

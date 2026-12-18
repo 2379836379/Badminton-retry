@@ -20,12 +20,15 @@ parser.add_argument("--num_envs", type=int, default=None, help="Number of two-pl
 parser.add_argument("--seed", type=int, default=None, help="Random seed (-1 samples a seed).")
 parser.add_argument("--max_iterations", type=int, default=None, help="Number of PPO iterations.")
 parser.add_argument("--distributed", action="store_true", help="Train using multiple GPUs.")
+parser.add_argument("--init_checkpoint", default=None, help="Initialize actor and actor normalization for a new stage.")
 parser.add_argument("--video", action="store_true", help="Record training videos.")
 parser.add_argument("--video_length", type=int, default=200, help="Video length in control steps.")
 parser.add_argument("--video_interval", type=int, default=2000, help="Control steps between videos.")
 cli_args.add_rsl_rl_args(parser)
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
+if args_cli.init_checkpoint and (args_cli.resume or args_cli.checkpoint):
+    parser.error("--init_checkpoint cannot be combined with --resume or --checkpoint")
 if args_cli.video:
     args_cli.enable_cameras = True
 sys.argv = [sys.argv[0]] + hydra_args
@@ -104,6 +107,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg, agent_cfg: RslRlOnPolicyRunnerCfg):
         if resume_path:
             print(f"[INFO] Resuming from: {resume_path}")
             runner.load(resume_path)
+        elif args_cli.init_checkpoint:
+            init_path = retrieve_file_path(args_cli.init_checkpoint)
+            print(f"[INFO] Initializing actor from: {init_path}; critic, noise, optimizers and AMP start fresh.")
+            runner.initialize_from(init_path)
         dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
         dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
         runner.learn(

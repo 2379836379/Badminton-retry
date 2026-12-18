@@ -17,7 +17,7 @@ class AmpPpoAlgorithmCfg(RslRlPpoAlgorithmCfg):
     class_name: str = "AMPPPO"
 
     amp_motion_dir: str = _T1_MOTION_DIR
-    amp_motion_pattern: str = "*_FINAL.npz"
+    amp_motion_pattern: str | list[str] = "*_FINAL.npz"
     amp_transition_steps: int = 4
     amp_reward_dt: float = 0.02
     amp_hidden_dims: list[int] = [256, 128]
